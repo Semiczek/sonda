@@ -1,0 +1,15 @@
+bin/
+obj/
+.vs/
+*.exe
+*.pdb
+*.dll
+*.zip
+*.user
+*.suo
+*.log
+*.bin
+*.tmp
+*.cache
+*.csv
+!docs/times-*.csv

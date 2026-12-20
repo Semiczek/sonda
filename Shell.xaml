@@ -1,0 +1,355 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#F4F7FA" TextElement.FontFamily="Segoe UI" TextElement.Foreground="#14263B" TextElement.FontSize="14"
+      UseLayoutRounding="True" SnapsToDevicePixels="True" TextOptions.TextFormattingMode="Display">
+  <Grid.Resources>
+    <Style x:Key="MetricValue" TargetType="TextBlock">
+      <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="23"/>
+      <Setter Property="Margin" Value="0,3,0,2"/><Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+    </Style>
+    <Style x:Key="MetricLabel" TargetType="TextBlock">
+      <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="13"/>
+      <Setter Property="Foreground" Value="#365069"/>
+    </Style>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="#22394B"/><Setter Property="Background" Value="White"/>
+      <Setter Property="BorderBrush" Value="#D7E0E7"/><Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="13,0"/><Setter Property="Height" Value="36"/>
+      <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="13"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="Box" CornerRadius="7" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+          <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Opacity" Value="0.82"/><Setter TargetName="Box" Property="BorderBrush" Value="#319890"/></Trigger>
+          <Trigger Property="IsPressed" Value="True"><Setter TargetName="Box" Property="Opacity" Value="0.63"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Box" Property="Opacity" Value="0.48"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Small" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="12"/><Setter Property="Foreground" Value="#627588"/>
+    </Style>
+    <Style x:Key="Material" TargetType="Border">
+      <Setter Property="Background" Value="White"/><Setter Property="CornerRadius" Value="12"/><Setter Property="BorderThickness" Value="1"/><Setter Property="BorderBrush" Value="#DFE6EC"/>
+    </Style>
+    <Style x:Key="NavItem" TargetType="ListBoxItem">
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Foreground" Value="#BDCCDA"/>
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+        <Border Name="Area" CornerRadius="7" Background="Transparent" Margin="0,1" Padding="10,0" Height="32">
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="27"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Text="{Binding Icon}"/>
+            <TextBlock Grid.Column="1" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" Text="{Binding Title}"/>
+            <TextBlock Grid.Column="2" FontSize="12" Opacity=".86" VerticalAlignment="Center" Text="{Binding Badge}"/>
+          </Grid>
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Area" Property="Background" Value="#20384A"/></Trigger>
+          <Trigger Property="IsSelected" Value="True"><Setter TargetName="Area" Property="Background" Value="#1B454D"/><Setter Property="Foreground" Value="#71E6C6"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="DeviceItem" TargetType="ListBoxItem">
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+        <Border Name="Bg" Background="Transparent" Padding="13,8" CornerRadius="7" BorderThickness="1" BorderBrush="Transparent" Margin="0,1">
+          <ContentPresenter/>
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bg" Property="Background" Value="#F3F7FA"/></Trigger>
+          <Trigger Property="IsSelected" Value="True"><Setter TargetName="Bg" Property="Background" Value="#E7F7F2"/><Setter TargetName="Bg" Property="BorderBrush" Value="#B4E7D7"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+  </Grid.Resources>
+  <Grid.ColumnDefinitions>
+    <ColumnDefinition Width="199"/><ColumnDefinition Width="*"/><ColumnDefinition Width="0.59*" MinWidth="272" MaxWidth="390"/>
+  </Grid.ColumnDefinitions>
+  <Grid.RowDefinitions>
+    <RowDefinition Height="83"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="35"/>
+  </Grid.RowDefinitions>
+  <Grid Grid.RowSpan="4" Background="#122536">
+    <Grid.RowDefinitions><RowDefinition Height="83"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <StackPanel Orientation="Horizontal" Margin="21,0,0,0" VerticalAlignment="Center">
+      <Border Width="36" Height="36" Background="#60E2BF" CornerRadius="10">
+        <Path Stroke="#122536" StrokeThickness="2.4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+              HorizontalAlignment="Center" VerticalAlignment="Center" Data="M0,11 L5,11 9,1 14,21 18,11 23,11"/>
+      </Border>
+      <TextBlock Text="Sonda" FontWeight="SemiBold" FontSize="25" Foreground="White" VerticalAlignment="Center" Margin="11,-3,0,0"/>
+    </StackPanel>
+    <TextBlock Grid.Row="1" Text="PRŮZKUMNÍK" FontWeight="SemiBold" FontSize="11" Foreground="#8BA3B9" Margin="22,10,0,10"/>
+    <ListBox x:Name="Nav" Grid.Row="2" Background="Transparent" BorderThickness="0" Margin="11,0" ItemContainerStyle="{StaticResource NavItem}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+    <StackPanel Grid.Row="3" Margin="20,10,16,19">
+      <Border BorderBrush="#2D4253" BorderThickness="0,1,0,0" Padding="0,14,0,0">
+        <StackPanel Orientation="Horizontal">
+          <Ellipse Name="Lamp" Width="8" Height="8" Fill="#FFCB88" Margin="0,2,9,0"/>
+          <TextBlock Name="Mode" Text="Načítám zařízení…" FontSize="13" FontWeight="SemiBold" Foreground="#E1F0F6"/>
+        </StackPanel>
+      </Border>
+      <TextBlock Name="Since" Text="Čekám na Windows" Foreground="#A1B6C7" Margin="0,5,0,0" FontSize="12"/>
+    </StackPanel>
+  </Grid>
+  <Grid Grid.Column="1" Grid.ColumnSpan="2" Margin="23,0,21,0">
+    <StackPanel VerticalAlignment="Center">
+      <TextBlock x:Name="Title" FontSize="23" FontWeight="SemiBold" Text="Zařízení USB"/>
+      <TextBlock x:Name="Subtitle" Style="{StaticResource Small}" Margin="0,3,5,0" Text="Připravuji seznam…"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+      <Button x:Name="Rescan" ToolTip="Znovu načíst vlastnosti zařízení (F5)" Padding="11,0" Margin="0,0,8,0">
+        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72C;" FontSize="15"/>
+      </Button>
+      <Button x:Name="Save" ToolTip="Uložit právě zobrazený seznam do CSV">
+        <StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE896;" Margin="0,2,8,0"/><TextBlock Text="Export CSV"/></StackPanel>
+      </Button>
+    </StackPanel>
+  </Grid>
+  <Border x:Name="ListPanel" Grid.Column="1" Grid.Row="1" Style="{StaticResource Material}" Margin="21,0,7,0">
+    <Grid>
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+      <Border BorderBrush="#D9E3EB" BorderThickness="1" CornerRadius="7" Margin="14,14,14,12" Height="38" Background="#F8FAFC">
+        <Grid>
+          <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Foreground="#527084" Margin="11,0,0,0"/>
+          <TextBlock Name="Hint" Text="Hledat název, VID, PID, COM…" IsHitTestVisible="False" VerticalAlignment="Center" Foreground="#6C8094" Margin="36,0,0,0" FontSize="13"/>
+          <TextBox Name="Search" Margin="34,0,34,0" VerticalContentAlignment="Center" Background="Transparent" Foreground="#122536" BorderThickness="0" FontSize="13" MaxLength="200" ToolTip="Hledat v této sekci (Ctrl+F)"/>
+          <Button x:Name="Clear" HorizontalAlignment="Right" Background="Transparent" BorderThickness="0" Padding="9,0" Margin="0,0,3,0" Visibility="Collapsed" ToolTip="Vymazat hledání">
+            <TextBlock Text="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="12"/>
+          </Button>
+        </Grid>
+      </Border>
+      <Grid Grid.Row="1" Margin="22,0,24,7">
+        <TextBlock Name="ColA" FontSize="11" FontWeight="SemiBold" Foreground="#66798C" Text="ZAŘÍZENÍ"/>
+        <TextBlock Name="ColB" FontSize="11" FontWeight="SemiBold" Foreground="#66798C" HorizontalAlignment="Right" Text="STAV"/>
+      </Grid>
+      <Grid Grid.Row="2">
+        <ListBox x:Name="Rows" Background="Transparent" BorderThickness="0" Margin="7,0,7,8" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+              ItemContainerStyle="{StaticResource DeviceItem}" ScrollViewer.VerticalScrollBarVisibility="Auto" VirtualizingPanel.IsVirtualizing="True"
+              VirtualizingPanel.VirtualizationMode="Recycling">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <Grid Height="42" ToolTip="{Binding Name}">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="38"/><ColumnDefinition/><ColumnDefinition Width="Auto" MaxWidth="139"/></Grid.ColumnDefinitions>
+                <Border Background="{Binding Tile}" Height="31" Width="31" HorizontalAlignment="Left" CornerRadius="8">
+                  <TextBlock Text="{Binding Icon}" Foreground="{Binding Tone}" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="3,0,8,0">
+                  <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="#14263B"/>
+                  <TextBlock Text="{Binding Line}" Style="{StaticResource Small}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
+                  <TextBlock Text="{Binding Status}" TextAlignment="Right" TextTrimming="CharacterEllipsis" FontWeight="SemiBold" FontSize="12" Foreground="{Binding Tone}"/>
+                  <TextBlock Text="{Binding Time}" FontSize="11" Foreground="#63798C" TextAlignment="Right" Visibility="{Binding Clock}" Margin="0,2,0,0"/>
+                </StackPanel>
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock Name="Empty" TextAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="#63798C" Margin="34,0"/>
+      </Grid>
+    </Grid>
+  </Border>
+  <Border x:Name="DetailPanel" Grid.Column="2" Grid.Row="1" Style="{StaticResource Material}" Margin="7,0,21,0">
+    <Grid>
+      <Grid.RowDefinitions><RowDefinition Height="49"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <Border BorderBrush="#E7EDF2" BorderThickness="0,0,0,1" Padding="17,0">
+        <TextBlock Text="Podrobnosti" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+      </Border>
+      <ScrollViewer Grid.Row="1" Name="DetailsScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Name="Details" Margin="17,14,16,13"/>
+      </ScrollViewer>
+      <Button Name="Copy" Grid.Row="2" Margin="15,10,15,14" Content="Kopírovat údaje" ToolTip="Zkopíruje i úplné ID instance, které může obsahovat sériové číslo."/>
+    </Grid>
+  </Border>
+  <Border x:Name="TestPanel" Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="2" Style="{StaticResource Material}" Margin="21,14,21,0">
+    <Grid Margin="17,13,16,13">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="49"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <Border Width="38" Height="38" CornerRadius="10" Background="#DEF6EF" HorizontalAlignment="Left">
+        <Path Stroke="#087F68" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+              HorizontalAlignment="Center" VerticalAlignment="Center" Data="M0,9 L5,9 8,1 13,17 16,9 21,9"/>
+      </Border>
+      <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+        <TextBlock Name="TestTitle" Text="Test připojení USB" FontSize="14" FontWeight="SemiBold"/>
+        <TextBlock Name="TestText" Text="Spusť test a během 30 sekund připoj zařízení kabelem." Style="{StaticResource Small}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+        <ProgressBar Name="Progress" MinHeight="3" Height="3" Maximum="30" Foreground="#07836C" Background="#DBE8E6" BorderThickness="0" Visibility="Collapsed" Margin="0,6,0,0"/>
+      </StackPanel>
+      <Button Grid.Column="2" Name="Test" Background="#087C69" Foreground="White" Padding="19,0" BorderThickness="0" Content="Spustit test" IsEnabled="False"/>
+    </Grid>
+  </Border>
+  <ScrollViewer Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="1" Grid.RowSpan="2" Name="NotebookPanel" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="21,0,21,0">
+    <StackPanel>
+      <Border CornerRadius="12" Background="#18394A" Padding="19,14,18,14">
+        <StackPanel>
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel>
+              <StackPanel Orientation="Horizontal">
+                <Path Stroke="#66E3C0" StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center" Margin="0,0,9,0" Data="M2,18 L12,8 M4,16 C-2,5 12,5 18,1 C20,12 16,20 7,17"/>
+                <TextBlock Text="Ultra úspora" Foreground="White" FontSize="18" FontWeight="SemiBold"/>
+                <Border Background="#285269" CornerRadius="5" Margin="11,1,0,0" Padding="8,3">
+                  <TextBlock Name="UltraState" Text="Vypnuto" FontWeight="SemiBold" Foreground="#A1F4D9" FontSize="12"/>
+                </Border>
+              </StackPanel>
+              <TextBlock Name="UltraHint" Foreground="#D5E4EC" FontSize="13" TextWrapping="Wrap" Margin="0,6,9,0" Text="Jen na baterii. Strop CPU 70 %, bez turba. Spořič Windows a zhasnutí po 2 min nečinnosti."/>
+            </StackPanel>
+            <Button x:Name="UltraButton" Grid.Column="1" Content="Zapnout úsporu" Background="#67E5BE" BorderThickness="0" Padding="16,0" Foreground="#102E39" Height="38"/>
+          </Grid>
+          <WrapPanel Margin="0,11,0,0">
+            <CheckBox Name="DimOption" Content="Jas nejvýš 35 %" IsChecked="True" Foreground="White" FontSize="12" Margin="0,0,19,0" VerticalContentAlignment="Center"/>
+            <CheckBox Name="HzOption" Content="60 Hz, pokud je dostupných" IsChecked="True" Foreground="White" FontSize="12" Margin="0,0,18,0" VerticalContentAlignment="Center"/>
+            <TextBlock Text="Obnova po připojení nabíječky nebo zavření Sondy" TextWrapping="Wrap" FontSize="12" Foreground="#B4CCD6"/>
+          </WrapPanel>
+          <TextBlock Name="ProfileNote" Visibility="Collapsed" Margin="0,6,0,0" TextWrapping="Wrap" Foreground="#FFDCAB" FontSize="12"/>
+        </StackPanel>
+      </Border>
+      <UniformGrid Columns="3" Margin="0,12,0,0">
+        <Border Style="{StaticResource Material}" Padding="15,13" Margin="0,0,8,0">
+          <StackPanel>
+            <TextBlock Text="Baterie notebooku" Style="{StaticResource MetricLabel}"/>
+            <TextBlock Name="LaptopW" Text="—" Style="{StaticResource MetricValue}" Foreground="#077762"/>
+            <TextBlock Name="Lifetime" Style="{StaticResource Small}" TextWrapping="Wrap" Text="Čekám na údaje baterie…"/>
+          </StackPanel>
+        </Border>
+        <Border Style="{StaticResource Material}" Padding="15,13" Margin="4,0,4,0">
+          <StackPanel>
+            <TextBlock Name="CpuTitle" Text="Procesor" Style="{StaticResource MetricLabel}"/>
+            <TextBlock Name="CpuWatts" Text="—" Style="{StaticResource MetricValue}" Foreground="#335CA7"/>
+            <TextBlock Name="CpuInfo" Style="{StaticResource Small}" TextWrapping="Wrap" Text="Načítám Intel RAPL…"/>
+          </StackPanel>
+        </Border>
+        <Border Style="{StaticResource Material}" Padding="15,13" Margin="8,0,0,0">
+          <StackPanel>
+            <Grid>
+              <TextBlock Name="GpuName" Text="NVIDIA" Style="{StaticResource MetricLabel}" Margin="0,0,60,0" TextTrimming="CharacterEllipsis"/>
+              <Button Name="GpuToggle" Content="Měřit" HorizontalAlignment="Right" FontSize="12" Margin="0,-4,0,-3" Height="24" Padding="7,0" ToolTip="Přímé čtení ovladače NVIDIA může probudit grafiku a zvýšit spotřebu."/>
+            </Grid>
+            <TextBlock Name="GpuWatts" Text="—" Style="{StaticResource MetricValue}" Foreground="#9C5C10"/>
+            <TextBlock Name="GpuInfo" Style="{StaticResource Small}" TextWrapping="Wrap" Text="Čtení může probudit grafiku."/>
+          </StackPanel>
+        </Border>
+      </UniformGrid>
+      <Grid Margin="0,12,0,0">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="1.75*"/><ColumnDefinition Width="1*" MinWidth="213"/></Grid.ColumnDefinitions>
+        <Border Style="{StaticResource Material}" Margin="0,0,6,0" Padding="15,13">
+          <StackPanel>
+            <Grid>
+              <TextBlock Text="Výkon v čase" FontSize="15" FontWeight="SemiBold"/>
+              <TextBlock Text="Poslední 2 minuty" Style="{StaticResource Small}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
+            <StackPanel Orientation="Horizontal" Margin="0,7,0,9">
+              <Ellipse Width="8" Height="8" Fill="#0A9374" Margin="0,2,6,0"/><TextBlock Text="Z baterie" Style="{StaticResource Small}" Margin="0,0,18,0"/>
+              <Ellipse Width="8" Height="8" Fill="#406DD6" Margin="0,2,6,0"/><TextBlock Text="CPU" Style="{StaticResource Small}" Margin="0,0,18,0"/>
+              <Ellipse Width="8" Height="8" Fill="#D9881E" Margin="0,2,6,0"/><TextBlock Text="NVIDIA" Style="{StaticResource Small}"/>
+            </StackPanel>
+            <Grid Height="109">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="45"/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <TextBlock Name="TopTick" Style="{StaticResource Small}" VerticalAlignment="Top"/>
+              <TextBlock Name="MidTick" Style="{StaticResource Small}" VerticalAlignment="Center"/>
+              <TextBlock Text="0 W" Style="{StaticResource Small}" VerticalAlignment="Bottom"/>
+              <Grid Grid.Column="1" Margin="0,7,0,7">
+                <Border BorderBrush="#E1E9F0" BorderThickness="0,1,0,1"/>
+                <Border VerticalAlignment="Center" Background="#E1E9F0" Height="1"/>
+                <Canvas Name="WattChart" ClipToBounds="True"/>
+                <TextBlock Name="NoChart" Text="Sbírám první vzorky…" HorizontalAlignment="Center" VerticalAlignment="Center" Background="White" Padding="7,3" Style="{StaticResource Small}"/>
+              </Grid>
+            </Grid>
+            <TextBlock Name="WattInfo" Style="{StaticResource Small}" TextWrapping="Wrap" Margin="0,9,0,0"/>
+          </StackPanel>
+        </Border>
+        <Border Grid.Column="1" Style="{StaticResource Material}" Margin="6,0,0,0" Padding="15,13">
+          <StackPanel>
+            <TextBlock Text="Vytížení CPU" FontSize="15" FontWeight="SemiBold"/>
+            <TextBlock Text="Podíl jednotlivých aplikací" Style="{StaticResource Small}" Margin="0,4,0,6"/>
+            <ItemsControl Name="HotApps">
+              <ItemsControl.ItemTemplate><DataTemplate>
+                <StackPanel Margin="0,5">
+                  <Grid>
+                    <TextBlock Text="{Binding Name}" ToolTip="{Binding Name}" TextTrimming="CharacterEllipsis" Margin="0,0,55,0" FontSize="12" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding Percent}" HorizontalAlignment="Right" Style="{StaticResource Small}"/>
+                  </Grid>
+                  <ProgressBar Value="{Binding Load, Mode=OneWay}" Foreground="#628BE1" Background="#E9EFF6" Height="4" BorderThickness="0" Margin="0,4,0,0"/>
+                </StackPanel>
+              </DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Name="AppsHint" Style="{StaticResource Small}" TextWrapping="Wrap" Margin="0,15,0,0" Text="Počkej na druhý odečet procesů."/>
+          </StackPanel>
+        </Border>
+      </Grid>
+      <Border Style="{StaticResource Material}" Padding="15,12" Margin="0,12,0,0">
+        <UniformGrid Columns="3">
+          <StackPanel><TextBlock Text="Obsazená RAM" Style="{StaticResource Small}"/><TextBlock Name="RamInfo" FontSize="16" FontWeight="SemiBold" Text="—" Margin="0,2,0,0"/></StackPanel>
+          <StackPanel><TextBlock Text="Čtení a zápis na disk" Style="{StaticResource Small}"/><TextBlock Name="DiskInfo" FontSize="16" FontWeight="SemiBold" Text="—" Margin="0,2,0,0"/></StackPanel>
+          <StackPanel><TextBlock Text="Jas a frekvence panelu" Style="{StaticResource Small}"/><TextBlock Name="DisplayInfo" FontSize="16" FontWeight="SemiBold" Text="—" Margin="0,2,0,0"/></StackPanel>
+        </UniformGrid>
+      </Border>
+      <TextBlock Name="NotebookHint" Style="{StaticResource Small}" Margin="2,10,0,3" TextWrapping="Wrap" Text="Hodnota CPU zahrnuje jádra. RAM, disk a displej ukazují využití nebo nastavení. Chybějící údaje označuje pomlčka."/>
+    </StackPanel>
+  </ScrollViewer>
+  <ScrollViewer Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="1" Grid.RowSpan="2" Name="EnergyPanel" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="21,0,21,0">
+    <StackPanel>
+      <Border Style="{StaticResource Material}" Padding="18,14">
+        <StackPanel>
+          <TextBlock Text="Napájení portu USB" FontSize="16" FontWeight="SemiBold"/>
+          <Grid Margin="0,11,0,12">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <ComboBox x:Name="PickPort" Height="36" Padding="10,4" FontSize="13" VerticalContentAlignment="Center"
+              DisplayMemberPath="Label" SelectedValuePath="Id" ToolTip="Vyber port na konkrétním rozbočovači"/>
+            <Button x:Name="InspectPort" Grid.Column="1" Margin="10,0,0,0" Padding="17,0" Content="Ověřit port" Background="#087C69" Foreground="White" BorderThickness="0"
+              ToolTip="Vyžádá identifikaci USB a u rozpoznaného zařízení limit aktivní konfigurace. Nemění napájení."/>
+          </Grid>
+          <Border Background="#EEF6F6" CornerRadius="7" Padding="13,10">
+            <StackPanel>
+              <TextBlock Name="PortResult" FontWeight="SemiBold" Foreground="#056B5A" TextWrapping="Wrap" Text="Vyber port a spusť kontrolu."/>
+              <TextBlock Name="PortInfo" Margin="0,3,0,0" Style="{StaticResource Small}" TextWrapping="Wrap" Text="Sonda si od Windows vyžádá informace o připojeném zařízení."/>
+            </StackPanel>
+          </Border>
+          <TextBlock Style="{StaticResource Small}" TextWrapping="Wrap" Margin="0,9,0,0" Text="Pro přímé měření proudu, napětí a energie v kabelu použij průchozí USB měřič s podporou Wh."/>
+        </StackPanel>
+      </Border>
+      <Border Style="{StaticResource Material}" Padding="18,14" Margin="0,12,0,0">
+        <StackPanel>
+          <Grid>
+            <TextBlock Text="Baterie notebooku" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            <Border HorizontalAlignment="Right" Background="#ECF1F6" CornerRadius="6" Padding="10,4">
+              <TextBlock x:Name="BatteryMode" Text="Načítám…" FontSize="12" Foreground="#345573" FontWeight="SemiBold"/>
+            </Border>
+          </Grid>
+          <UniformGrid Columns="3" Margin="0,13,0,10">
+            <StackPanel>
+              <TextBlock Style="{StaticResource Small}" x:Name="RateName" Text="Aktuální výkon baterie"/>
+              <TextBlock x:Name="Rate" FontWeight="SemiBold" FontSize="21" Foreground="#087C69" Text="—"/>
+            </StackPanel>
+            <StackPanel>
+              <TextBlock Style="{StaticResource Small}" Text="Energie z baterie"/>
+              <TextBlock x:Name="EnergyOut" FontWeight="SemiBold" FontSize="21" Text="—"/>
+            </StackPanel>
+            <StackPanel>
+              <TextBlock Style="{StaticResource Small}" Text="Energie do baterie"/>
+              <TextBlock x:Name="EnergyIn" FontWeight="SemiBold" FontSize="21" Text="—"/>
+            </StackPanel>
+          </UniformGrid>
+          <Grid Height="42" Margin="0,0,0,7" Name="ChartBox" Visibility="Collapsed">
+            <Border Background="#F4F8FA" CornerRadius="6"/>
+            <Canvas Name="Curve" Margin="6,3" ClipToBounds="True"/>
+          </Grid>
+          <TextBlock Name="BatteryNote" Style="{StaticResource Small}" TextWrapping="Wrap" Text="Údaje poskytuje baterie notebooku."/>
+        </StackPanel>
+      </Border>
+      <Border Style="{StaticResource Material}" Padding="18,14" Margin="0,12,0,0">
+        <StackPanel>
+          <TextBlock Text="Odhad vlivu připojeného zařízení" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Style="{StaticResource Small}" TextWrapping="Wrap" Margin="0,5,0,0" Text="Porovnej výkon celého notebooku bez zařízení, s ním a znovu bez něj. Tři kroky po 30 sekundách. Nech stejný jas obrazovky a zatížení počítače."/>
+          <TextBlock Name="CompareNote" TextWrapping="Wrap" FontSize="13" Margin="0,9,0,0" FontWeight="SemiBold"/>
+          <ProgressBar Name="CompareProgress" Visibility="Collapsed" Height="4" Minimum="0" Maximum="30" Foreground="#087C69" Background="#E5ECEF" Margin="0,10,0,0" BorderThickness="0"/>
+          <StackPanel Orientation="Horizontal" Margin="0,11,0,0">
+            <Button Name="Compare" Content="Spustit porovnání" Background="#087C69" Foreground="White" Padding="16,0" BorderThickness="0"/>
+            <Button Name="StopCompare" Content="Zrušit" Margin="10,0,0,0" Visibility="Collapsed"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+  <Grid Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="3" Margin="23,0,22,0">
+    <TextBlock x:Name="Footer" Style="{StaticResource Small}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,110,0"/>
+    <TextBlock Name="Privilege" Text="Pouze čtení" Style="{StaticResource Small}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+  </Grid>
+</Grid>
