@@ -2,8 +2,8 @@ param([string]$OutDir=(Join-Path $PSScriptRoot 'bin'),[switch]$Test)
 $ErrorActionPreference='Stop'
 $fw=Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319'
 if (-not (Test-Path -LiteralPath "$fw\csc.exe")) { throw 'Requires Windows and .NET Framework 4.8.' }
+$OutDir=$ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutDir)
 [void][System.IO.Directory]::CreateDirectory($OutDir)
-$OutDir=(Resolve-Path -LiteralPath $OutDir).Path
 $compiler=Join-Path $fw 'csc.exe'
 $flags=@('/nologo','/codepage:65001','/optimize+','/platform:anycpu',"/r:$fw\WPF\PresentationFramework.dll","/r:$fw\WPF\PresentationCore.dll","/r:$fw\WPF\WindowsBase.dll","/r:$fw\System.Xaml.dll","/resource:$PSScriptRoot\Shell.xaml,Sonda.Shell.xaml")
 $flags+="/r:$fw\System.Management.dll"

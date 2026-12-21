@@ -16,6 +16,8 @@ Sonda ukáže připojená zařízení, krátká odpojení USB, odběr z baterie 
 2. Run `Sonda-2.0.exe` on Windows 10 or 11 with .NET Framework 4.8. The beta is unsigned. The release includes SHA-256 checksums.
 3. On **Laptop**, watch the battery and CPU. Select **Read** for NVIDIA only when you need it. Polling a sleeping GPU can increase its power use.
 
+To verify the ZIP before extraction, run `Get-FileHash .\Sonda-2.0.0-beta.1-windows.zip -Algorithm SHA256` in the download directory and compare the hash with [SHA256SUMS.txt](https://github.com/Semiczek/sonda/releases/download/v2.0.0-beta.1/SHA256SUMS.txt).
+
 The interface uses Czech on Czech Windows and English elsewhere. Start with `--cs` or `--en` to override. Numbers and dates follow the system's regional settings.
 
 ## Diagnose an intermittent USB connection
@@ -47,6 +49,8 @@ The event log keeps up to 3,000 changes in memory. Power exports cover up to 24 
 
 ## Build and test
 
+This source build includes fixes after v2.0.0-beta.1. The notebook CSV leaves an unknown power source blank, the dashboard shows NVIDIA energy even when CPU energy counters are unavailable, and a comparison rejects an expired pause before starting the next step. The published ZIP still contains the original beta.
+
 On 64-bit Windows with .NET Framework 4.8, run these commands from the repository root in PowerShell.
 
 ~~~powershell
@@ -59,6 +63,8 @@ On 64-bit Windows with .NET Framework 4.8, run these commands from the repositor
 ~~~
 
 The UI tests render sample screenshots into the output directory. The journal test uses a mock plan. The optional live test reads the device inventory and exercises the 30-second timer with power-plan management disabled.
+
+[Windows checks](.github/workflows/windows.yml) build both executables and run the journal and bilingual UI tests on pull requests and pushes to `main`. Run the live test separately on the Windows device of interest.
 
 ## Credits and terms
 

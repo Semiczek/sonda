@@ -12,6 +12,8 @@ Stáhni ZIP z [prvního vydání](https://github.com/Semiczek/sonda/releases/tag
 
 Dvojklikem otevři **Sonda-2.0.exe**. Stačí samotný soubor na Windows 10 nebo 11 s .NET Frameworkem 4.8. Aplikace běží lokálně. Nemá instalátor, nepřidává službu ani ovladač a nepotřebuje připojení k internetu. Vlastní sestavení není digitálně podepsané. Při běžném otevření zůstávají nastavení notebooku beze změny.
 
+Stažený ZIP můžeš před rozbalením ověřit příkazem `Get-FileHash .\Sonda-2.0.0-beta.1-windows.zip -Algorithm SHA256`. Výsledek porovnej se souborem [SHA256SUMS.txt](https://github.com/Semiczek/sonda/releases/download/v2.0.0-beta.1/SHA256SUMS.txt).
+
 ## Práce na baterii
 
 1. Na kartě **Notebook** si vyber, jestli chceš snížit jas interního panelu nejvýš na 35 % a přepnout na 60 Hz. Nižší jas se nezvýší. Frekvence se mění pouze u jediného podporovaného panelu se stejným rozlišením. Při změně může obraz krátce zhasnout.
@@ -81,16 +83,21 @@ Sondu vytvořil tým [JSPD Tech](https://jspdtech.cz/). Lidé i firmy ji mohou p
 
 ## Sestavení ze zdrojů
 
+Zdrojová verze obsahuje opravy po vydání v2.0.0-beta.1. V CSV z karty Notebook zůstává neznámý zdroj napájení prázdný. Přehled ukazuje energii NVIDIA i bez měřiče CPU a porovnání před zahájením dalšího kroku ověří délku pauzy. Zveřejněný ZIP stále obsahuje původní betu.
+
 Na 64bitových Windows s .NET Frameworkem 4.8 spusť v prostředí PowerShell ze složky se zdrojovými soubory následující příkazy.
 
 ~~~powershell
 .\build.ps1 -OutDir .\bin
 .\build.ps1 -Test -OutDir .\bin
-.\bin\Sonda.Test.exe ui
+.\bin\Sonda.Test.exe ui --cs
+.\bin\Sonda.Test.exe ui --en
 .\bin\Sonda.Test.exe journal
 .\bin\Sonda.Test.exe live
 ~~~
 
 Verze pro testy má vlastní vstupní bod. Režim ui používá simulovaná data a vykreslí náhledy. Režim journal ověří obnovu po pádu na simulovaném plánu. Režim live ověří reálné seznamy a časovač bez otevírání okna, se správou plánů vypnutou. Při zadání čísla místo názvu režimu test vypisuje změny zařízení po zvolený počet sekund.
+
+[Kontroly pro Windows](.github/workflows/windows.yml) při pull requestu a zápisu do `main` sestaví oba programy a ověří simulovanou obnovu a rozhraní v obou jazycích. Režim live spouštěj samostatně na ověřovaném zařízení.
 
 Technický základ tvoří [oznámení Configuration Manageru](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/ns-cfgmgr32-cm_notify_filter), [seznam položek Windows](https://learn.microsoft.com/en-us/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_device_id_listw) a [čtení stavu portu USB](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/usbioctl/ni-usbioctl-ioctl_usb_get_node_connection_information_ex). Na kartě Notebook, při minimalizaci a při úspoře se prodlužují intervaly záložních kontrol USB, pokud jsou dostupná systémová hlášení. Během testu připojení mají kontroly seznamu USB cílový interval 55 ms a kontroly stavu portů asi 300 ms.

@@ -274,7 +274,7 @@ namespace Sonda {
             {"Čtení může probudit grafiku.", "Reading may wake the GPU."},
             {"Vytížení ", "Load "},
             {"Čekám na údaje ovladače.", "Waiting for the driver."},
-            {"Od spuštění   ·   CPU ", "This session   ·   CPU "},
+            {"Od spuštění", "This session"},
             {"Energie se počítá z dostupných vzorků.", "Energy uses available readings."},
             {"Šetrné sledování", "Low-frequency monitoring"},
             {"Živé měření", "Live readings"},
