@@ -89,6 +89,16 @@ namespace Sonda {
             var log=new MetricLog();var time=DateTime.Now;
             for(int i=0;i<101;i++) log.Add(new Metric{At=time.AddSeconds(2*i),CpuW=18,GpuW=9,CoresW=12,Apps=new List<HotProcess>{new HotProcess{Name="PRIVATE_APP"}}});
             Check(Math.Abs(log.CpuWh-1)<0.0001 && Math.Abs(log.GpuWh-0.5)<0.0001 && !log.Export().Contains("PRIVATE_APP"),"integrated energy does not add cores twice; process names omitted");
+            var sources=new MetricLog();
+            foreach(var sample in new[]{new BatterySample(),new BatterySample{Known=true,Ac=true},Reading(time.AddSeconds(2),-10)}) {
+                var row=new Metric{At=sample.At};
+                row.RecordBattery(sample);
+                sources.Add(row);
+            }
+            var values=sources.Export().Split(new[]{'\r','\n'},StringSplitOptions.RemoveEmptyEntries)
+                .Skip(1).Select(line=>line.Split(';')[1]).ToArray();
+            Check(values.SequenceEqual(new[]{"",UiText.Get("Síť"),UiText.Get("Baterie")}),"unknown power source stays blank in CSV");
+            Check(!sources.Data.First().Discharge.HasValue && sources.Last.Discharge==10,"only valid discharge readings contribute to battery draw");
         }
         static void JournalTest(){
             var s=new Sim {Battery=true};
@@ -168,6 +178,14 @@ namespace Sonda {
             }
             var ac=new Comparison();ac.Begin(t);ac.Feed(new BatterySample {At=t.AddSeconds(5),Ac=true});
             Check(ac.Done && ac.Result.Contains(UiText.Get("adaptéru")),"AC interruption");
+            var paused=new Comparison();paused.Begin(t);
+            for(int i=1;i<=30;i++) paused.Feed(Reading(t.AddSeconds(i),-11));
+            paused.Begin(t.AddSeconds(121));
+            Check(paused.Done && !paused.Running && paused.Result.Contains(UiText.Get("Pauza byla příliš dlouhá. Zkus test znovu.")),"pause timeout applies before a new sample arrives");
+            var backwards=new Comparison();backwards.Begin(t);
+            backwards.Feed(Reading(t.AddSeconds(2),-11));
+            backwards.Feed(Reading(t.AddSeconds(1),-11));
+            Check(backwards.Done && !backwards.Running,"reject a backwards sample clock");
         }
         static void TestShell() {
             new Application();
@@ -216,6 +234,10 @@ namespace Sonda {
                 Check(rows.Items.Count==1 && shell.Part<Border>("TestPanel").Visibility==Visibility.Visible,"return from power view");
                 nav.SelectedIndex=0;
                 shell.Part<Button>("GpuToggle").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                shell.Push(new Metric{At=time,GpuW=18});
+                shell.Push(new Metric{At=time.AddSeconds(2),GpuW=18});
+                string total=shell.Part<TextBlock>("WattInfo").Text;
+                Check(total.Contains("NVIDIA "+0.01.ToString("F3")+" Wh") && !total.Contains("CPU"),"show NVIDIA energy without CPU counters");
                 for(int i=0;i<60;i++){
                     var stamp=time.AddSeconds(400+i*2);
                     var s=Reading(stamp,-31-Math.Sin(i*0.3)*2-((i%7)*0.4));

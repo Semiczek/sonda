@@ -120,7 +120,10 @@ namespace Sonda {
             Text("GpuWatts").Text=wantGpu?Metric.Watts(m.GpuW):"—";
             Text("GpuName").Text=wantGpu && m.GpuName!=""?m.GpuName:"NVIDIA";
             Text("GpuInfo").Text=!wantGpu?UiText.Get("Čtení může probudit grafiku."):m.GpuPc.HasValue?UiText.Get("Vytížení ")+Metric.Percent(m.GpuPc):UiText.Get("Čekám na údaje ovladače.");
-            Text("WattInfo").Text=metrics.CpuIntervals>0?UiText.Get("Od spuštění   ·   CPU ")+metrics.CpuWh.ToString("F3")+" Wh"+(metrics.GpuIntervals>0?"   ·   NVIDIA "+metrics.GpuWh.ToString("F3")+" Wh":""):UiText.Get("Energie se počítá z dostupných vzorků.");
+            string totals="";
+            if(metrics.CpuIntervals>0) totals+="   ·   CPU "+metrics.CpuWh.ToString("F3")+" Wh";
+            if(metrics.GpuIntervals>0) totals+="   ·   NVIDIA "+metrics.GpuWh.ToString("F3")+" Wh";
+            Text("WattInfo").Text=totals==""?UiText.Get("Energie se počítá z dostupných vzorků."):UiText.Get("Od spuštění")+totals;
             Text("RamInfo").Text=m.Memory.HasValue?m.Memory.Value.ToString("F1")+" / "+Number(m.Total,"GiB"):"—";
             Text("DiskInfo").Text=Number(m.Disk,"MB/s");
             Text("DisplayInfo").Text=(m.Brightness.HasValue?m.Brightness+" %":"—")+"   ·   "+(m.Hertz>1?m.Hertz+" Hz":"—");

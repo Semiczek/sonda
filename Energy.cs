@@ -128,7 +128,7 @@ namespace Sonda {
         public int? Percent;
         // Watts flowing into the notebook battery. Negative means discharge. Missing is not zero.
         public double? Watts,RemainingWh,FullWh;
-        public bool CanCompare {get{return Present && !Ac && Discharging && Watts.HasValue && Watts.Value<0;}}
+        public bool CanCompare {get{return Known && Present && !Ac && Discharging && Watts.HasValue && Watts.Value<0;}}
         public string Mode {get {
             if(!Known) return UiText.Get("Stav není k dispozici");
             if(!Present) return UiText.Get("Bez baterie");
@@ -194,8 +194,13 @@ namespace Sonda {
         readonly List<double> samples=new List<double>();
         readonly double[] median=new double[3],deviation=new double[3];
         DateTime previous;
+        bool PauseExpired(DateTime now) {
+            if(Phase==0 || (now>=previous && (now-previous).TotalSeconds<=90)) return false;
+            Stop(UiText.Get("Pauza byla příliš dlouhá. Zkus test znovu."));
+            return true;
+        }
         public void Begin(DateTime now) {
-            if(Done || Running) return;
+            if(Done || Running || PauseExpired(now)) return;
             Began=previous=now; Running=true; samples.Clear();
         }
         public void Stop(string reason) { Result=reason; Running=false;Done=true; }
@@ -207,11 +212,11 @@ namespace Sonda {
             if(Done) return;
             if(!s.CanCompare) { Stop(UiText.Get("Měření skončilo. Notebook musí po celou dobu hlásit vybíjení baterie bez adaptéru."));return; }
             if(!Running) {
-                if(Phase>0 && (s.At-previous).TotalSeconds>90) Stop(UiText.Get("Pauza byla příliš dlouhá. Zkus test znovu."));
+                PauseExpired(s.At);
                 return;
             }
             double seconds=(s.At-Began).TotalSeconds;
-            if(seconds<0 || (s.At-previous).TotalSeconds>3.5) {Stop(UiText.Get("Během testu vypadly údaje baterie. Zkus měření znovu."));return;}
+            if(s.At<=previous || (s.At-previous).TotalSeconds>3.5) {Stop(UiText.Get("Během testu vypadly údaje baterie. Zkus měření znovu."));return;}
             previous=s.At;
             if(seconds>=5) samples.Add(-s.Watts.Value);
             if(seconds<30) return;

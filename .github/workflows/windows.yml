@@ -1,0 +1,36 @@
+name: Windows checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build Windows application
+        run: .\build.ps1
+      - name: Build test executable
+        run: .\build.ps1 -Test
+      - name: Check recovery with a simulated power plan
+        run: .\bin\Sonda.Test.exe journal
+      - name: Test English UI with simulated devices
+        run: .\bin\Sonda.Test.exe ui --en
+      - name: Test Czech UI with simulated devices
+        run: .\bin\Sonda.Test.exe ui --cs

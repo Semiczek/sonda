@@ -123,10 +123,15 @@ namespace Sonda {
         public DateTime At;
         public double? CpuW,CoresW,CpuPc,GpuW,GpuPc,Disk,Memory,Total,Discharge;
         public string GpuName="";
-        public bool Ac,Ultra;
+        public bool? Ac;
+        public bool Ultra;
         public int? Brightness;
         public int Hertz;
         public List<HotProcess> Apps;
+        public void RecordBattery(BatterySample s) {
+            Ac=s.Known && (s.Ac || s.Present)?(bool?)s.Ac:null;
+            Discharge=s.CanCompare?-s.Watts:null;
+        }
         public static string Display(double? n,string unit,string format) { return n.HasValue?n.Value.ToString(format)+" "+unit:"—"; }
         public static string Watts(double? value) {return Display(value,"W","0.0");}
         public static string Percent(double? value) {return Display(value,"%","0");}
@@ -151,7 +156,8 @@ namespace Sonda {
         public string Export() {
             var lines=new StringBuilder(UiText.Get("Čas;Zdroj;Ultra;Výkon z baterie W;CPU celkem W;Z toho jádra W;Využití CPU %;NVIDIA W;Využití GPU %;RAM GiB;Disk MB/s;Jas %;Frekvence Hz\r\n"));
             foreach(var v in Data) {
-                object[] values={v.At.ToString("yyyy-MM-dd HH:mm:ss.fff"),v.Ac?UiText.Get("Síť"):UiText.Get("Baterie"),v.Ultra?UiText.Get("Ano"):UiText.Get("Ne"),v.Discharge,v.CpuW,v.CoresW,v.CpuPc,v.GpuW,v.GpuPc,v.Memory,v.Disk,v.Brightness,v.Hertz==0?(int?)null:v.Hertz};
+                var source=!v.Ac.HasValue?"":v.Ac.Value?UiText.Get("Síť"):UiText.Get("Baterie");
+                object[] values={v.At.ToString("yyyy-MM-dd HH:mm:ss.fff"),source,v.Ultra?UiText.Get("Ano"):UiText.Get("Ne"),v.Discharge,v.CpuW,v.CoresW,v.CpuPc,v.GpuW,v.GpuPc,v.Memory,v.Disk,v.Brightness,v.Hertz==0?(int?)null:v.Hertz};
                 lines.AppendLine(String.Join(";",values.Select(x=>x==null?"":x is double?((double)x).ToString("F3"):x.ToString())));
             }
             return lines.ToString();
@@ -184,7 +190,7 @@ namespace Sonda {
                     while(!stop) {
                         var v=new Metric {At=DateTime.Now,Ultra=Ultra};
                         try {
-                            var s=BatterySample.Read();v.Ac=s.Ac;if(s.CanCompare) v.Discharge=-s.Watts;
+                            v.RecordBattery(BatterySample.Read());
                             counters.Sample(v);
                             if(gpu) { if(nv==null) nv=new Nvidia();nv.Read(v); }
                             else if(nv!=null) {nv.Dispose();nv=null;}
